@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midnight Schnauzer — Theme Preview</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #111;
+      color: #E8E8EC;
+      min-height: 100vh;
+      padding: 40px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #7A8B9A;
+      margin-bottom: 48px;
+      font-size: 15px;
+    }
+    .options {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .option {
+      width: 580px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .option:hover { transform: translateY(-4px); }
+    .option-label {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: #D0D0D4;
+      text-align: center;
+    }
+
+    /* Chrome browser mockup */
+    .chrome-mockup {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      border: 1px solid #333;
+    }
+    .chrome-titlebar {
+      background: #1A1A1A;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chrome-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .chrome-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .chrome-dots .close { background: #ff5f57; }
+    .chrome-dots .min { background: #febc2e; }
+    .chrome-dots .max { background: #28c840; }
+    .chrome-tabs {
+      display: flex;
+      margin-left: 12px;
+      gap: 2px;
+    }
+    .chrome-tab {
+      background: #1A1A1A;
+      padding: 6px 16px;
+      border-radius: 8px 8px 0 0;
+      font-size: 12px;
+      color: #888;
+    }
+    .chrome-tab.active {
+      background: #252525;
+      color: #E8E8EC;
+    }
+    .chrome-toolbar {
+      background: #252525;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chrome-nav-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #AAAAB2;
+      font-size: 14px;
+    }
+    .chrome-omnibox {
+      flex: 1;
+      background: #2A2A2A;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: #D0D0D4;
+    }
+    .chrome-bookmarks {
+      background: #252525;
+      padding: 4px 12px;
+      font-size: 11px;
+      color: #7A8B9A;
+      border-bottom: 1px solid #333;
+    }
+    .chrome-ntp {
+      height: 320px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .chrome-ntp .search-bar {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 12px 24px;
+      width: 65%;
+      color: #999;
+      font-size: 14px;
+      text-align: center;
+    }
+    .chrome-ntp .shortcuts {
+      display: flex;
+      gap: 28px;
+      margin-top: 32px;
+    }
+    .chrome-ntp .shortcut {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .chrome-ntp .shortcut-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .chrome-ntp .shortcut-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .palette {
+      margin-top: 48px;
+      text-align: center;
+    }
+    .palette h2 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .swatches {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch-color {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      border: 1px solid #444;
+    }
+    .swatch-name {
+      font-size: 11px;
+      color: #888;
+    }
+    .swatch-hex {
+      font-size: 10px;
+      color: #666;
+      font-family: monospace;
+    }
+
+    .install-note {
+      text-align: center;
+      margin-top: 48px;
+      padding: 24px;
+      background: #1A1A1A;
+      border-radius: 12px;
+      border: 1px solid #333;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .install-note h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: #7A8B9A;
+    }
+    .install-note p {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.6;
+    }
+    .install-note code {
+      background: #252525;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #D0D0D4;
+    }
+  </style>
+</head>
+<body>
+  <h1>Midnight Schnauzer</h1>
+  <p class="subtitle">A sleek Chrome theme inspired by the black schnauzer</p>
+
+  <div class="options">
+    <!-- Option 1: Silhouette -->
+    <div class="option">
+      <div class="option-label">Option A — Silhouette</div>
+      <div class="chrome-mockup">
+        <div class="chrome-titlebar">
+          <div class="chrome-dots"><span class="close"></span><span class="min"></span><span class="max"></span></div>
+          <div class="chrome-tabs">
+            <div class="chrome-tab active">New Tab</div>
+            <div class="chrome-tab">GitHub</div>
+          </div>
+        </div>
+        <div class="chrome-toolbar">
+          <div class="chrome-nav-btn">&larr;</div>
+          <div class="chrome-nav-btn">&rarr;</div>
+          <div class="chrome-nav-btn">&#8635;</div>
+          <div class="chrome-omnibox">Search or enter URL</div>
+        </div>
+        <div class="chrome-bookmarks">&#9734; Bookmarks &nbsp; | &nbsp; GitHub &nbsp; | &nbsp; Stack Overflow &nbsp; | &nbsp; Docs</div>
+        <div class="chrome-ntp" style="background-image: url('images/ntp_silhouette.png');">
+          <div class="search-bar">Search Google or type a URL</div>
+          <div class="shortcuts">
+            <div class="shortcut"><div class="shortcut-icon"></div><div class="shortcut-label">Gmail</div></div>
+            <div class="shortcut"><div class="shortcut-icon"></div><div class="shortcut-label">YouTube</div></div>
+            <div class="shortcut"><div class="shortcut-icon"></div><div class="shortcut-label">GitHub</div></div>
+            <div class="shortcut"><div class="shortcut-icon"></div><div class="shortcut-label">Reddit</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option 2: Geometric -->
+    <div class="option">
+      <div class="option-label">Option B — Geometric</div>
+      <div class="chrome-mockup">
+        <div class="chrome-titlebar">
+          <div class="chrome-dots"><span class="close"></span><span class="min"></span><span class="max"></span></div>
+          <div class="chrome-tabs">
+            <div class="chrome-tab active">New Tab</div>
+            <div class="chrome-tab">GitHub</div>
+          </div>
+        </div>
+        <div class="chrome-toolbar">
+          <div class="chrome-nav-btn">&larr;</div>
+          <div class="chrome-nav-btn">&rarr;</div>
+          <div class="chrome-nav-btn">&#8635;</div>
+          <div class="chrome-omnibox">Search or enter URL</div>
+        </div>
+        <div class="chrome-bookmarks">&#9734; Bookmarks &nbsp; | &nbsp; GitHub &nbsp; | &nbsp; Stack Overflow &nbsp; | &nbsp; Docs</div>
+        <div class="chrome-ntp" style="background-image: url('images/ntp_geometric.png');">
+          <div class="search-bar">Search Google or type a URL</div>
+          <div class="shortcuts">
+            <div class="shortcut"><div class="shortcut-icon"></div><div class="shortcut-label">Gmail</div></div>
+            <div class="shortcut"><div class="shortcut-icon"></div><div class="shortcut-label">YouTube</div></div>
+            <div class="shortcut"><div class="shortcut-icon"></div><div class="shortcut-label">GitHub</div></div>
+            <div class="shortcut"><div class="shortcut-icon"></div><div class="shortcut-label">Reddit</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="palette">
+    <h2>Color Palette</h2>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch-color" style="background:#1A1A1A"></div><div class="swatch-name">Frame</div><div class="swatch-hex">#1A1A1A</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#252525"></div><div class="swatch-name">Toolbar</div><div class="swatch-hex">#252525</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#333333"></div><div class="swatch-name">Active Tab</div><div class="swatch-hex">#333333</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#2A2A2A"></div><div class="swatch-name">Omnibox</div><div class="swatch-hex">#2A2A2A</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#7A8B9A"></div><div class="swatch-name">Steel Blue</div><div class="swatch-hex">#7A8B9A</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#E8E8EC"></div><div class="swatch-name">Tab Text</div><div class="swatch-hex">#E8E8EC</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#D0D0D4"></div><div class="swatch-name">Omnibox Text</div><div class="swatch-hex">#D0D0D4</div></div>
+    </div>
+  </div>
+
+  <div class="install-note">
+    <h3>Installation</h3>
+    <p>
+      1. Open <code>chrome://extensions</code><br>
+      2. Enable <strong>Developer mode</strong> (top right)<br>
+      3. Click <strong>Load unpacked</strong><br>
+      4. Select the <code>midnight-schnauzer-theme</code> folder
+    </p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "version": "1.0.0",
+  "name": "Midnight Schnauzer",
+  "description": "A sleek, dark Chrome theme inspired by the black schnauzer — easy on the eyes in any lighting.",
+  "icons": {
+    "128": "images/icon_128.png"
+  },
+  "theme": {
+    "images": {
+      "theme_ntp_background": "images/ntp_background.png"
+    },
+    "colors": {
+      "frame": [26, 26, 26],
+      "frame_inactive": [20, 20, 20],
+      "frame_incognito": [15, 15, 20],
+      "frame_incognito_inactive": [10, 10, 15],
+      "toolbar": [37, 37, 37],
+      "tab_background_inactive": [26, 26, 26],
+      "tab_text": [232, 232, 236],
+      "bookmark_text": [122, 139, 154],
+      "ntp_background": [232, 232, 236],
+      "ntp_text": [51, 51, 51],
+      "ntp_header": [42, 42, 42],
+      "ntp_link": [122, 139, 154],
+      "omnibox_background": [42, 42, 42],
+      "omnibox_text": [208, 208, 212],
+      "toolbar_button_icon": [170, 170, 178],
+      "toolbar_text": [208, 208, 212]
+    },
+    "tints": {
+      "buttons": [0.58, 0.30, 0.70],
+      "frame_incognito": [0.63, 0.20, 0.10]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no_repeat"
+    }
+  }
+}
